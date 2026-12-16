@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lily Moore's résumé, experience, education, and skills.">
+  <title>Lily Moore | Résumé</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #352920;
+      --muted: #78695c;
+      --brown: #4b3628;
+      --brown-soft: #eee5d9;
+      --paper: #fcfaf6;
+      --page: #f1ece3;
+      --line: #dfd3c4;
+      font-family: "Times New Roman", Times, serif;
+      color: var(--ink);
+      background: var(--page);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 40px 20px; }
+    .resume { width: min(100%, 920px); margin: 0 auto; overflow: hidden; border: 1px solid #e2d8cb; border-radius: 18px; background: var(--paper); box-shadow: 0 16px 48px #49362618; }
+    .hero { padding: clamp(32px, 7vw, 64px); background: linear-gradient(#39271d66, #39271d66), url('assets/img/background.jpg') center 48% / cover no-repeat; color: #fffaf1; text-align: center; }
+    .eyebrow { margin: 0 0 10px; color: #dfcdb8; font-size: .82rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2.8rem, 8vw, 4.6rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.05; }
+    .summary { max-width: 670px; margin: 20px 0 0; color: #f5eadb; font-size: 1.12rem; line-height: 1.75; }
+    .content { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(220px, .9fr); gap: clamp(28px, 5vw, 54px); padding: clamp(28px, 6vw, 56px); }
+    section + section { margin-top: 38px; }
+    h2 { margin: 0 0 20px; color: var(--brown); font-size: 1.7rem; font-weight: 500; }
+    .job { position: relative; padding: 0 0 25px 20px; border-left: 2px solid var(--line); }
+    .job:last-child { padding-bottom: 0; }
+    .job::before { position: absolute; top: 5px; left: -6px; width: 10px; height: 10px; border: 2px solid var(--brown); border-radius: 50%; background: var(--paper); content: ""; }
+    .job-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+    h3 { margin: 0; color: var(--ink); font-size: 1.08rem; font-weight: 700; letter-spacing: .01em; }
+    .date { color: var(--muted); font-size: .86rem; }
+    .organization { margin: 4px 0 10px; color: var(--muted); font-size: .92rem; font-style: italic; font-weight: 500; }
+    ul { margin: 0; padding-left: 19px; color: #55473b; line-height: 1.65; }
+    li + li { margin-top: 5px; }
+    .education { padding: 17px; border-radius: 12px; background: var(--brown-soft); }
+    .education p { margin: 7px 0 0; color: var(--muted); }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill { padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; color: #4d3a2c; background: #f8f3eb; font-size: .9rem; }
+    .contact-card { padding: 17px; border: 1px solid var(--line); border-radius: 12px; }
+    .contact-card p { margin: 0; color: var(--muted); line-height: 1.6; overflow-wrap: anywhere; }
+    .contact-card p + p { margin-top: 9px; }
+    a { color: var(--brown); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .contact-card a { font-weight: 600; }
+    footer { padding: 18px 28px; border-top: 1px solid #eee7dd; color: #78695c; text-align: center; font-size: .85rem; }
+    @media (max-width: 680px) {
+      body { padding: 14px 10px; }
+      .resume { border-radius: 13px; }
+      .content { grid-template-columns: 1fr; }
+      .sidebar { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 28px; }
+      .sidebar section + section { margin-top: 0; }
+    }
+    @media print {
+      :root { background: white; }
+      body { padding: 0; }
+      .resume { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+      .hero { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .job, .education, .contact-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="resume">
+    <header class="hero">
+      <p class="eyebrow">Résumé</p>
+      <h1>Lily Moore</h1>
+      <p class="summary">Motivated and personable professional with strong customer service skills. A quick learner with a strong work ethic and a commitment to excellent service.</p>
+    </header>
+
+    <div class="content">
+      <div>
+        <section aria-labelledby="experience-title">
+          <h2 id="experience-title">Experience</h2>
+          <article class="job">
+            <div class="job-heading"><h3>Online Store Specialist</h3><span class="date">January 2026 – Present</span></div>
+            <p class="organization">Osmond Design</p>
+            <ul>
+              <li>Update and maintain accurate product inventory across the online store.</li>
+              <li>Support a seamless online shopping experience by helping customers navigate the store and find the information they need.</li>
+            </ul>
+          </article>
+          <article class="job">
+            <div class="job-heading"><h3>Pharmacy Technician Trainee</h3><span class="date">April 2025 – December 2025</span></div>
+            <p class="organization">Walgreens</p>
+            <ul>
+              <li>Supported medication dispensing and helped maintain accurate pharmacy workflows.</li>
+              <li>Assisted with inventory management and keeping products organized.</li>
+              <li>Provided customer service and resolved issues efficiently.</li>
+            </ul>
+          </article>
+          <article class="job">
+            <div class="job-heading"><h3>Volunteer Missionary</h3><span class="date">September 2023 – March 2025</span></div>
+            <p class="organization">The Church of Jesus Christ of Latter-day Saints</p>
+            <ul>
+              <li>Led and supported community outreach and service efforts.</li>
+              <li>Developed communication, problem-solving, and interpersonal skills.</li>
+              <li>Managed responsibilities with adaptability and teamwork.</li>
+            </ul>
+          </article>
+          <article class="job">
+            <div class="job-heading"><h3>Exhibit Guide</h3><span class="date">April 2023 – September 2023</span></div>
+            <p class="organization">Thanksgiving Point Butterfly Biosphere</p>
+            <ul>
+              <li>Educated visitors about wildlife and exhibits.</li>
+              <li>Assisted with daily operations and animal care.</li>
+              <li>Created engaging experiences through friendly, attentive service.</li>
+            </ul>
+          </article>
+          <article class="job">
+            <div class="job-heading"><h3>Shift Lead</h3><span class="date">June 2021 – April 2023</span></div>
+            <p class="organization">Roxberry</p>
+            <ul>
+              <li>Led and trained team members to support smooth daily operations.</li>
+              <li>Oversaw inventory and maintained an organized store.</li>
+            </ul>
+          </article>
+        </section>
+      </div>
+
+      <aside class="sidebar">
+        <section aria-labelledby="education-title">
+          <h2 id="education-title">Education</h2>
+          <div class="education">
+            <h3>High School Diploma</h3>
+            <p>2019 – 2023</p>
+          </div>
+        </section>
+        <section aria-labelledby="skills-title">
+          <h2 id="skills-title">Skills</h2>
+          <div class="skills">
+            <span class="skill">Customer Service</span>
+            <span class="skill">Leadership &amp; Team Coordination</span>
+            <span class="skill">Problem Solving</span>
+            <span class="skill">Time Management</span>
+            <span class="skill">Adaptability &amp; Quick Learning</span>
+            <span class="skill">Attention to Detail</span>
+            <span class="skill">Conflict Resolution</span>
+            <span class="skill">Public Engagement &amp; Education</span>
+          </div>
+        </section>
+        <section aria-labelledby="contact-title">
+          <h2 id="contact-title">Contact</h2>
+          <div class="contact-card">
+            <p><a href="tel:+18014279577">(801) 427-9577</a></p>
+            <p><a href="mailto:lilyknelson@gmail.com">lilyknelson@gmail.com</a></p>
+            <p>Orem, Utah</p>
+          </div>
+        </section>
+      </aside>
+    </div>
+    <footer>Lily Moore · Résumé · <a href="fromscratch.html">Visit my interior design page</a></footer>
+  </main>
+</body>
+</html>

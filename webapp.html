@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mancala</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #263a2e; background: #f3f5eb; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; padding: 28px 16px; display: grid; place-items: center; background-color: #f3f5eb; background-image: radial-gradient(#ffffffdd 2px, transparent 2px), radial-gradient(#dce8d9 1.5px, transparent 1.5px); background-position: 0 0, 30px 35px; background-size: 70px 70px, 90px 90px; }
+    main { width: min(100%, 900px); text-align: center; }
+    .holiday-tag { margin: 0 0 4px; color: #a8313b; font-size: .78rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 0; color: #17583b; font-size: clamp(2.2rem, 6vw, 3.5rem); text-shadow: 0 2px #ffffff; }
+    .intro { margin: 6px 0 22px; color: #5f6b60; }
+    #status { min-height: 1.5em; margin: 0 0 18px; padding: 10px 14px; border: 1px solid #d9e2d5; border-radius: 12px; background: #fffdf6; font-weight: 700; }
+    .mode-control { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 15px; color: #17583b; font-weight: 700; }
+    .mode-control select { padding: 9px 32px 9px 12px; border: 1px solid #c9d5c8; border-radius: 8px; color: #263a2e; background: #fffdf6; font: inherit; cursor: pointer; }
+    .board-wrap { padding: clamp(12px, 3vw, 26px); border: 8px solid #aa3440; border-radius: 48px; background: #17613e; box-shadow: 0 12px 28px #243d2c30, inset 0 0 0 3px #e6c96b; }
+    .board { display: grid; grid-template-columns: minmax(58px, 0.8fr) repeat(6, minmax(38px, 1fr)) minmax(58px, 0.8fr); grid-template-rows: 1fr 1fr; gap: clamp(6px, 1.5vw, 14px); align-items: stretch; }
+    .pit, .store { border: 1px solid #e9c86d; color: #fff9e8; font: inherit; font-weight: 750; text-shadow: 0 1px 2px #13281c88; }
+    .pit { min-height: clamp(62px, 13vw, 112px); border-radius: 50%; background: #963640; box-shadow: inset 0 5px 9px #44192280, 0 3px 0 #712732; cursor: pointer; transition: transform .12s, background .12s; }
+    .pit:hover:enabled { transform: translateY(-3px); background: #b3444b; }
+    .pit:disabled { cursor: default; }
+    .pit:focus-visible, #new-game:focus-visible, .back-link:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .pit .count { min-height: 1.3em; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 0 1px; line-height: .95; }
+    .stone-star { color: #ffe28a; font-size: clamp(.66rem, 1.8vw, 1rem); text-shadow: 0 1px 2px #542a1c; }
+    .pit .label { display: block; margin-top: 2px; font-size: clamp(.65rem, 1.7vw, .85rem); font-weight: 500; }
+    .store { grid-row: 1 / 3; border-radius: 999px; background: #124b34; box-shadow: inset 0 6px 12px #092b1d99; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+    .store .count { display: grid; grid-template-columns: repeat(4, min-content); align-content: center; justify-content: center; gap: 1px; }
+    .store .stone-star { font-size: clamp(.55rem, 1.25vw, .75rem); }
+    .store .label { font-size: .8rem; font-weight: 500; }
+    #store-13 { grid-column: 1; }
+    #store-6 { grid-column: 8; }
+    #new-game { margin-top: 22px; border: 1px solid #e6c96b; border-radius: 999px; padding: 11px 22px; background: #a8313b; color: white; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 #74222b; }
+    #new-game:hover { background: #882b34; }
+    .back-link { display: block; width: fit-content; margin: 15px auto 0; color: #17583b; font-weight: 700; }
+    @media (max-width: 520px) {
+      body { padding: 20px 10px; }
+      .board-wrap { border-width: 5px; border-radius: 30px; padding: 10px 7px; }
+      .board { grid-template-columns: minmax(43px, .75fr) repeat(6, minmax(28px, 1fr)) minmax(43px, .75fr); gap: 5px; }
+      .pit { min-height: 68px; }
+      .pit .label { font-size: .58rem; }
+      .pit .stone-star { font-size: .58rem; }
+      .store .stone-star { font-size: .48rem; }
+      .store .label { font-size: .65rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="holiday-tag">✦ Holiday edition ✦</p>
+    <h1>🎄 Mancala 🎄</h1>
+    <p class="intro">Sow the sparkling stars into your store. Merry Mancala!</p>
+    <div class="mode-control">
+      <label for="game-mode">Opponent:</label>
+      <select id="game-mode">
+        <option value="human">Two players</option>
+        <option value="computer">Play against computer</option>
+      </select>
+    </div>
+    <p id="status" aria-live="polite">Player 1’s turn — choose a pit on the bottom row.</p>
+    <div class="board-wrap">
+      <div class="board" id="board" aria-label="Mancala game board">
+        <div class="store" id="store-13" aria-label="Player 2 store"><span class="count">0</span><span class="label">Player 2</span></div>
+        <div class="store" id="store-6" aria-label="Player 1 store"><span class="count">0</span><span class="label">Player 1</span></div>
+      </div>
+    </div>
+    <button id="new-game" type="button">New game</button>
+    <a class="back-link" href="fromscratch.html">Back to From Scratch</a>
+  </main>
+  <script>
+    const boardElement = document.querySelector('#board');
+    const status = document.querySelector('#status');
+    const gameMode = document.querySelector('#game-mode');
+    const stores = { 1: document.querySelector('#store-6'), 2: document.querySelector('#store-13') };
+    const pits = [];
+    let stones;
+    let player;
+    let finished;
+    let computerMode = false;
+
+    // P1 pits are 0–5, P1 store is 6, P2 pits are 7–12, P2 store is 13.
+    for (let i = 0; i < 13; i++) {
+      if (i === 6) continue;
+      const button = document.createElement('button');
+      const owner = i < 6 ? 1 : 2;
+      button.type = 'button';
+      button.className = 'pit';
+      button.dataset.pit = i;
+      button.innerHTML = `<span class="count"></span><span class="label">P${owner} pit</span>`;
+      button.setAttribute('aria-label', `Player ${owner} pit`);
+      button.addEventListener('click', () => takeTurn(i));
+      pits[i] = button;
+      boardElement.append(button);
+    }
+
+    // Place P2 pits right-to-left across the top; P1 pits run left-to-right below.
+    pits.forEach((pit, i) => {
+      if (!pit) return;
+      pit.style.gridRow = i < 6 ? '2' : '1';
+      pit.style.gridColumn = i < 6 ? String(i + 2) : String(14 - i);
+      boardElement.append(pit);
+    });
+
+    function render() {
+      pits.forEach((pit, index) => {
+        if (!pit) return;
+        pit.querySelector('.count').innerHTML = starStones(stones[index]);
+        const owner = index < 6 ? 1 : 2;
+        pit.disabled = finished || owner !== player || stones[index] === 0 || (computerMode && player === 2);
+        pit.setAttribute('aria-label', `Player ${owner} pit, ${stones[index]} stones${owner === player && !finished ? ', available' : ''}`);
+      });
+      stores[1].querySelector('.count').innerHTML = starStones(stones[6]);
+      stores[2].querySelector('.count').innerHTML = starStones(stones[13]);
+      stores[1].setAttribute('aria-label', `Player 1 store, ${stones[6]} stars`);
+      stores[2].setAttribute('aria-label', `Player 2 store, ${stones[13]} stars`);
+    }
+
+    function starStones(count) {
+      return Array.from({ length: count }, () => '<span class="stone-star" aria-hidden="true">★</span>').join('');
+    }
+
+    function finishGame() {
+      const playerOneEmpty = stones.slice(0, 6).every(count => count === 0);
+      const playerTwoEmpty = stones.slice(7, 13).every(count => count === 0);
+      if (!playerOneEmpty && !playerTwoEmpty) return false;
+      for (let i = 0; i < 6; i++) { stones[6] += stones[i]; stones[i] = 0; }
+      for (let i = 7; i < 13; i++) { stones[13] += stones[i]; stones[i] = 0; }
+      finished = true;
+      if (stones[6] === stones[13]) status.textContent = `Game over — it’s a tie at ${stones[6]} stones each!`;
+      else status.textContent = `Game over — Player ${stones[6] > stones[13] ? 1 : 2} wins!`;
+      return true;
+    }
+
+    function takeTurn(pitIndex) {
+      if (finished || (computerMode && player === 2) || (player === 1 ? pitIndex > 5 : pitIndex < 7) || stones[pitIndex] === 0) return;
+      makeMove(pitIndex);
+    }
+
+    function sowMove(pitIndex, movingPlayer, startingStones) {
+      const nextStones = startingStones.slice();
+      let hand = nextStones[pitIndex];
+      nextStones[pitIndex] = 0;
+      let position = pitIndex;
+      while (hand > 0) {
+        position = (position + 1) % 14;
+        if ((movingPlayer === 1 && position === 13) || (movingPlayer === 2 && position === 6)) continue;
+        nextStones[position]++;
+        hand--;
+      }
+
+      let captured = 0;
+      const ownPit = movingPlayer === 1 ? position >= 0 && position <= 5 : position >= 7 && position <= 12;
+      if (ownPit && nextStones[position] === 1) {
+        const opposite = 12 - position;
+        if (nextStones[opposite] > 0) {
+          const store = movingPlayer === 1 ? 6 : 13;
+          captured = nextStones[position] + nextStones[opposite];
+          nextStones[store] += captured;
+          nextStones[position] = 0;
+          nextStones[opposite] = 0;
+        }
+      }
+
+      return { stones: nextStones, position, captured };
+    }
+
+    function makeMove(pitIndex) {
+      const movingPlayer = player;
+      const result = sowMove(pitIndex, movingPlayer, stones);
+      stones = result.stones;
+      const position = result.position;
+      if (finishGame()) { render(); return; }
+      const earnedExtraTurn = (movingPlayer === 1 && position === 6) || (movingPlayer === 2 && position === 13);
+      if (!earnedExtraTurn) player = movingPlayer === 1 ? 2 : 1;
+      status.textContent = earnedExtraTurn
+        ? computerMode && player === 2
+          ? 'The computer earned an extra turn…'
+          : `Player ${player} landed in their store — take another turn!`
+        : computerMode && player === 2
+          ? 'The computer is thinking…'
+          : `Player ${player}’s turn — choose a pit on the ${player === 1 ? 'bottom' : 'top'} row.`;
+      render();
+      if (computerMode && player === 2 && !finished) window.setTimeout(computerMove, 650);
+    }
+
+    function computerMove() {
+      if (!computerMode || finished || player !== 2) return;
+      const options = [];
+      for (let i = 7; i <= 12; i++) if (stones[i] > 0) options.push(i);
+      if (!options.length) return;
+
+      // Prefer extra turns and captures, while avoiding moves that leave an easy capture for Player 1.
+      let bestPit = options[0];
+      let bestScore = -Infinity;
+      options.forEach(pitIndex => {
+        const result = sowMove(pitIndex, 2, stones);
+        const extraTurn = result.position === 13;
+        let playerCaptureThreat = 0;
+        for (let humanPit = 0; humanPit <= 5; humanPit++) {
+          if (result.stones[humanPit] === 0) continue;
+          playerCaptureThreat = Math.max(playerCaptureThreat, sowMove(humanPit, 1, result.stones).captured);
+        }
+        const score = (extraTurn ? 8 : 0) + result.captured * 1.4 + (result.stones[13] - result.stones[6]) * 0.15 - playerCaptureThreat * 0.8 + Math.random() * 0.2;
+        if (score > bestScore) { bestScore = score; bestPit = pitIndex; }
+      });
+      makeMove(bestPit);
+    }
+
+    function newGame() {
+      stones = Array(14).fill(0);
+      for (let i = 0; i < 6; i++) stones[i] = 4;
+      for (let i = 7; i < 13; i++) stones[i] = 4;
+      player = 1;
+      finished = false;
+      status.textContent = computerMode ? 'Your turn — choose a pit on the bottom row.' : 'Player 1’s turn — choose a pit on the bottom row.';
+      render();
+    }
+
+    gameMode.addEventListener('change', () => {
+      computerMode = gameMode.value === 'computer';
+      newGame();
+    });
+    document.querySelector('#new-game').addEventListener('click', newGame);
+    newGame();
+  </script>
+</body>
+</html>
